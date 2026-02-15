@@ -174,12 +174,18 @@ const Shop: React.FC<ShopProps> = ({ artworks, onBackClick }) => {
                                         <span className="text-3xl font-bold tracking-tighter">{formatPrice(selectedItem.price)}</span>
                                     </div>
 
-                                    <a
-                                        href={`mailto:lucasponknada@gmail.com?subject=DEMANDE D'ACQUISITION : ${selectedItem.title.toUpperCase()}&body=Bonjour PONK,%0D%0A%0D%0AJe souhaite acquérir l'œuvre suivante :%0D%0A%0D%0A- Titre : ${selectedItem.title}%0D%0A- Prix : ${formatPrice(selectedItem.price)}%0D%0A- Technique : ${selectedItem.technique}%0D%0A%0D%0AVeuillez m'informer des modalités de paiement et de livraison.%0D%0A%0D%0AMerci.`}
-                                        className="block w-full text-center py-4 bg-black text-white text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-gray-800 transition-all duration-300 transform active:scale-[0.98]"
+                                    <button
+                                        onClick={() => {
+                                            const subject = encodeURIComponent(`DEMANDE D'ACQUISITION : ${selectedItem.title.toUpperCase()}`);
+                                            const body = encodeURIComponent(
+                                                `Bonjour PONK,\n\nJe souhaite acquerir l'oeuvre suivante :\n\n- Titre : ${selectedItem.title}\n- Prix : ${formatPrice(selectedItem.price)}\n- Technique : ${selectedItem.technique}\n\nVeuillez m'informer des modalites de paiement et de livraison.\n\nMerci.`
+                                            );
+                                            window.open(`mailto:lucasponknada@gmail.com?subject=${subject}&body=${body}`, '_self');
+                                        }}
+                                        className="block w-full text-center py-4 bg-black text-white text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-gray-800 transition-all duration-300 transform active:scale-[0.98] cursor-pointer"
                                     >
                                         Acquérir cette œuvre
-                                    </a>
+                                    </button>
                                     <p className="text-[9px] text-center text-gray-400 uppercase tracking-widest">
                                         Livraison sécurisée disponible • Certificat d'authenticité inclus
                                     </p>
