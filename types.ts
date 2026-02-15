@@ -6,6 +6,9 @@ export interface Artwork {
   dimensions: string;
   imageUrl: string;
   aspectRatio: number; // width / height
+  price?: number;
+  isForSale?: boolean;
+  description?: string;
 }
 
 export interface Exhibition {

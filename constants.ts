@@ -17,6 +17,9 @@ export const ARTWORKS: Artwork[] = [
     dimensions: '100 x 140 cm',
     imageUrl: '/images/1.jpg',
     aspectRatio: 0.7,
+    isForSale: true,
+    price: 1500000,
+    description: "Une œuvre puissante explorant les regards et les émotions, réalisée au fusain avec une précision photoréaliste."
   },
   {
     id: '2',

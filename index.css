@@ -49,6 +49,29 @@ body {
 }
 
 /* Custom font styles match Tailwind config */
+/* Image Security */
+img {
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -o-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    -webkit-touch-callout: none;
+    pointer-events: auto; /* Allow clicks but not context menus via JS */
+}
+
+/* Prevent text selection across the site to make scraping harder */
+.prevent-select {
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
 .tracking-wideplus {
     letter-spacing: 0.2em;
 }

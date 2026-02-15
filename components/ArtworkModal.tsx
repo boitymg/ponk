@@ -71,7 +71,7 @@ const ArtworkModal: React.FC<ArtworkModalProps> = ({ initialArtwork, artworks, o
 
     window.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
-    
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'unset';
@@ -79,37 +79,37 @@ const ArtworkModal: React.FC<ArtworkModalProps> = ({ initialArtwork, artworks, o
   }, [onClose, paginate]);
 
   return (
-    <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[80] flex items-center justify-center bg-[#fafafa]/98 backdrop-blur-xl"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#fafafa]/98 backdrop-blur-xl"
     >
-      
+
       {/* Close Button */}
-      <button 
-          onClick={onClose}
-          className="absolute top-6 right-6 md:top-10 md:right-10 z-50 text-ink hover:opacity-50 transition-opacity p-4"
+      <button
+        onClick={onClose}
+        className="absolute top-6 right-6 md:top-10 md:right-10 z-50 text-ink hover:opacity-50 transition-opacity p-4"
       >
-           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M6 18L18 6M6 6l12 12" /></svg>
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
 
       {/* Navigation Buttons (Brush Style) - Visible on Mobile now */}
-      <button 
+      <button
         className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 z-50 p-4 md:p-6 text-ink hover:scale-110 transition-transform cursor-pointer opacity-60 hover:opacity-100"
         onClick={(e) => { e.stopPropagation(); paginate(-1); }}
       >
         <div className="scale-75 md:scale-100">
-           <BrushArrowLeft />
+          <BrushArrowLeft />
         </div>
       </button>
 
-      <button 
+      <button
         className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 z-50 p-4 md:p-6 text-ink hover:scale-110 transition-transform cursor-pointer opacity-60 hover:opacity-100"
         onClick={(e) => { e.stopPropagation(); paginate(1); }}
       >
         <div className="scale-75 md:scale-100">
-            <BrushArrowRight />
+          <BrushArrowRight />
         </div>
       </button>
 
@@ -130,37 +130,50 @@ const ArtworkModal: React.FC<ArtworkModalProps> = ({ initialArtwork, artworks, o
             className="absolute inset-0 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 p-6 md:p-24"
           >
             {/* Image Side */}
-            <div className="flex-1 w-full h-[50vh] md:h-full flex items-center justify-center md:justify-end">
-                <img 
-                    src={currentArtwork.imageUrl} 
-                    alt={currentArtwork.title} 
-                    className="max-w-full max-h-full object-contain shadow-2xl"
-                />
+            <div className="flex-1 w-full h-[50vh] md:h-full flex items-center justify-center md:justify-end relative group/modalimg">
+              <img
+                src={currentArtwork.imageUrl}
+                alt={currentArtwork.title}
+                className="max-w-full max-h-full object-contain shadow-2xl"
+              />
+              <div
+                className="absolute inset-0 z-10 select-none cursor-default"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+              />
             </div>
 
             {/* Info Side */}
             <div className="w-full md:w-1/3 flex flex-col items-start justify-center text-ink pb-12 md:pb-0">
-                 <div className="overflow-hidden">
-                   <motion.h2 
-                     initial={{ y: 20, opacity: 0 }}
-                     animate={{ y: 0, opacity: 1 }}
-                     transition={{ delay: 0.2 }}
-                     className="text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter leading-[0.9] mb-6"
-                   >
-                     {currentArtwork.title}
-                   </motion.h2>
-                 </div>
-                 
-                 <motion.div 
-                   initial={{ opacity: 0 }}
-                   animate={{ opacity: 1 }}
-                   transition={{ delay: 0.3 }}
-                   className="space-y-2 text-xs md:text-sm uppercase tracking-widest font-medium text-gray-500 border-l-2 border-black pl-4"
-                 >
-                    <p className="text-black font-bold">{currentArtwork.technique}</p>
-                    <p>{currentArtwork.dimensions}</p>
-                    <p>{currentArtwork.year}</p>
-                 </motion.div>
+              <div className="overflow-hidden">
+                <motion.h2
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.2 }}
+                  className="text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter leading-[0.9] mb-6"
+                >
+                  {currentArtwork.title}
+                </motion.h2>
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="space-y-2 text-xs md:text-sm uppercase tracking-widest font-medium text-gray-500 border-l-2 border-black pl-4"
+              >
+                <p className="text-black font-bold">{currentArtwork.technique}</p>
+                <p>{currentArtwork.dimensions}</p>
+                <p>{currentArtwork.year}</p>
+                {currentArtwork.isForSale && (
+                  <div className="pt-4 mt-2 border-t border-gray-100">
+                    <p className="text-black font-bold text-lg tracking-tighter">
+                      {currentArtwork.price ? new Intl.NumberFormat('fr-MG', { style: 'currency', currency: 'MGA', minimumFractionDigits: 0 }).format(currentArtwork.price).replace('MGA', 'Ar') : 'Sur demande'}
+                    </p>
+                    <p className="text-[10px] text-gray-400 mt-1 uppercase font-bold tracking-widest italic">Disponible en boutique</p>
+                  </div>
+                )}
+              </motion.div>
             </div>
           </motion.div>
         </AnimatePresence>
